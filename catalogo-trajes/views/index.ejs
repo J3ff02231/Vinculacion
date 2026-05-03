@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= tituloPagina %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="pagina-home">
+    <nav class="menu-fijo" aria-label="Menu principal">
+        <div class="contenedor menu-fijo-contenido">
+            <a href="/" class="menu-marca">Maela Creaciones</a>
+
+            <div class="menu-acciones">
+                <a href="#inicio" class="menu-enlace">Inicio</a>
+                <a href="#catalogo" class="menu-enlace">Catalogo</a>
+                <a href="#ubicacion" class="menu-enlace">Donde encontrarnos</a>
+                <a href="https://grupozonaequinoccial.com/" class="menu-enlace menu-enlace-portal">Regresar al portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="contenedor hero-contenido">
+                <div class="hero-texto reveal reveal-left">
+                    <p class="marca-resumen">Trajes y vestuario artesanal</p>
+                    <h1>Maela Creaciones</h1>
+                    <p>
+                        Creamos trajes para presentaciones, eventos culturales y puestas en escena,
+                        cuidando cada detalle de color, forma y acabado para que cada vestuario tenga
+                        presencia propia.
+                    </p>
+                    <a href="#catalogo" class="boton-enlace">Ver catalogo</a>
+                </div>
+
+                <div class="hero-galeria reveal reveal-right" aria-label="Muestra de trajes Maela Creaciones">
+                    <% const imagenesHero = secciones.flatMap(seccion => seccion.generos.flatMap(genero => genero.items)).slice(0, 4); %>
+                    <% imagenesHero.forEach((item, indice) => { %>
+                        <img src="<%= item.imagen %>" alt="<%= item.nombre %>" class="hero-foto hero-foto-<%= indice + 1 %>">
+                    <% }) %>
+                </div>
+            </div>
+        </section>
+
+        <section class="servicios-zona" aria-labelledby="serviciosTitulo">
+            <div class="contenedor servicios-contenido reveal reveal-up">
+                <div class="servicios-encabezado">
+                    <p class="marca-resumen">Tambien realizamos</p>
+                    <h2 id="serviciosTitulo">Vestuario para distintas ocasiones</h2>
+                </div>
+
+                <div class="servicios-lista">
+                    <div class="servicio-item">
+                        <span>Danza</span>
+                        <p>Trajes para presentaciones artisticas y culturales.</p>
+                    </div>
+                    <div class="servicio-item">
+                        <span>Eventos</span>
+                        <p>Vestuario para actos escolares, comparsas y celebraciones.</p>
+                    </div>
+                    <div class="servicio-item">
+                        <span>Pedidos</span>
+                        <p>Opciones personalizadas segun modelo, talla y disponibilidad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="catalogo-zona" id="catalogo">
+            <div class="contenedor pagina-catalogo">
+                <div class="resumen-catalogo reveal reveal-up">
+                    <p class="marca-resumen">Piezas realizadas</p>
+                    <div>
+                        <h2>Catalogo de trajes</h2>
+                        <p>Explora algunos de nuestros modelos realizados. Contamos con mas trajes disponibles en el local y opciones por consulta.</p>
+                    </div>
+
+                    <div class="filtros-catalogo" aria-label="Filtrar catalogo por genero">
+                        <button type="button" class="filtro-catalogo activo" data-filtro-genero="todos">Todo</button>
+                        <button type="button" class="filtro-catalogo" data-filtro-genero="mujeres">Mujeres</button>
+                        <button type="button" class="filtro-catalogo" data-filtro-genero="hombres">Hombres</button>
+                    </div>
+                </div>
+
+                <% secciones.forEach(seccion => { %>
+                    <section class="seccion-catalogo reveal reveal-up">
+                        <div class="seccion-layout">
+                            <div class="titulo-seccion reveal reveal-left">
+                                <h2><%= seccion.titulo %></h2>
+                            </div>
+
+                            <div class="seccion-contenido">
+                                <% seccion.generos.forEach(genero => { %>
+                                    <section class="bloque-genero reveal reveal-right" data-genero="<%= genero.titulo.toLowerCase() %>">
+                                        <h3 class="subtitulo-genero"><%= genero.titulo %></h3>
+
+                                        <div class="catalogo-grid">
+                                            <% genero.items.forEach((item, indice) => { %>
+                                                <button
+                                                    type="button"
+                                                    class="tarjeta-disfraz tarjeta-imagen reveal reveal-card"
+                                                    data-imagen="<%= item.imagen %>"
+                                                    data-alt="<%= item.nombre %>"
+                                                    data-delay="<%= indice %>"
+                                                    aria-label="Ver imagen de <%= item.nombre %> en grande"
+                                                >
+                                                    <img src="<%= item.imagen %>" alt="<%= item.nombre %>">
+                                                </button>
+                                            <% }) %>
+                                        </div>
+                                    </section>
+                                <% }) %>
+                            </div>
+                        </div>
+                    </section>
+                <% }) %>
+            </div>
+        </section>
+
+        <section class="ubicacion-zona" id="ubicacion">
+            <div class="contenedor ubicacion-contenido reveal reveal-up">
+                <div class="ubicacion-info">
+                    <p class="marca-resumen">Donde encontrarnos</p>
+                    <h2>Visitanos o contactanos</h2>
+                    <p>
+                        Estamos listos para ayudarte con trajes y vestuario para tus eventos,
+                        presentaciones y proyectos especiales. Para mas modelos disponibles,
+                        visitanos en el local o escribenos por WhatsApp.
+                    </p>
+                    <a href="https://wa.me/593995605226?text=Hola%2C%20me%20gustaria%20consultar%20por%20mas%20trajes%20disponibles%20de%20Maela%20Creaciones." class="contacto-numero" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                </div>
+
+                <div class="ubicacion-mapa" aria-label="Mapa de ubicacion de Maela Creaciones">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d997.4545783952799!2d-78.444153003837!3d-0.003335796894355655!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMMKwMDAnMTEuNiJTIDc4wrAyNiczOS41Ilc!5e0!3m2!1ses!2sec!4v1777313821236!5m2!1ses!2sec" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-sitio">
+            <div class="contenedor footer-contenido">
+                <div>
+                    <p class="footer-marca">Maela Creaciones</p>
+                    <p>Trajes y vestuario artesanal para eventos, danza y presentaciones.</p>
+                </div>
+
+                <div class="footer-datos">
+                    <div class="footer-dato">
+                        <span>Contactanos</span>
+                        <a href="https://wa.me/593995605226?text=Hola%2C%20me%20gustaria%20consultar%20por%20trajes%20de%20Maela%20Creaciones." target="_blank" rel="noopener">+593 99 560 5226</a>
+                    </div>
+
+                    <div class="footer-dato">
+                        <span>Ubicanos</span>
+                        <p>Daniel Cevallos Rd, N2-305</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-fondo" data-cerrar="true"></div>
+        <div class="lightbox-contenido" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+            <button type="button" class="lightbox-cerrar" id="lightboxCerrar" aria-label="Cerrar imagen">&times;</button>
+            <div class="lightbox-imagen-marco">
+                <img id="lightboxImagen" src="" alt="">
+            </div>
+        </div>
+    </div>
+
+    <script src="/catalogo.js"></script>
+</body>
+</html>
